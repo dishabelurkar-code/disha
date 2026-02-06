@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Surprise</title>
+
+  <!-- Romantic cursive font -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #000000, #1a1a1a, #2c003e);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .book {
+      width: 80%;
+      max-width: 800px;
+      height: 520px;
+      perspective: 1500px;
+      position: relative;
+    }
+
+    .page {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      backface-visibility: hidden;
+      transform-origin: left;
+      transition: transform 1.5s ease;
+      border-radius: 12px;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    /* FRONT PAGE */
+    .front {
+      background: rgba(26,26,26,0.9);
+      color: #ffb6c1;
+      box-shadow: 0 0 20px rgba(255,105,180,0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .front h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px #ff69b4;
+    }
+
+    .front button {
+      padding: 12px 25px;
+      font-size: 18px;
+      background: #ff69b4;
+      color: black;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .front button:hover {
+      background: #ff1493;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    /* LETTER PAGE */
+    .letter-page {
+      background: rgba(20,20,20,0.95);
+      color: #ffb6c1;
+      transform: rotateY(180deg);
+      border: 6px double #ffb6c1;
+      box-shadow: inset 0 0 30px rgba(255,182,193,0.4);
+      font-family: 'Dancing Script', cursive;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding-top: 60px;
+      position: relative;
+    }
+
+    .book.open .front { transform: rotateY(-180deg); }
+    .book.open .letter-page { transform: rotateY(0deg); }
+
+    .letter-page h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-size: 30px;
+      color: #ff69b4;
+      text-shadow: 0 0 10px #ff1493;
+    }
+
+    .letter {
+      width: 100%;
+      max-width: 650px;
+      font-size: 20px;
+      line-height: 1.9;
+      text-align: left;
+      padding: 25px;
+      border: 2px solid #d4af37;
+      border-radius: 15px;
+      background: #fdf5e6;
+      color: #333;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        #fdf5e6,
+        #fdf5e6 28px,
+        #e0d5b9 29px
+      );
+    }
+
+    /* PHOTO PAGE */
+    .photo-page {
+      background: rgba(20,20,20,0.95);
+      color: #ffb6c1;
+      border: 6px double #ffb6c1;
+      box-shadow: inset 0 0 30px rgba(255,182,193,0.4);
+      font-family: 'Dancing Script', cursive;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 40px 20px;
+      overflow-y: auto;
+      transform: rotateY(180deg);
+    }
+
+    .book.photos .letter-page { transform: rotateY(-180deg); }
+    .book.photos .photo-page { transform: rotateY(0deg); }
+
+    .photo-page h2 {
+      font-size: 30px;
+      color: #ff69b4;
+      text-shadow: 0 0 10px #ff1493;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      justify-items: center;
+      align-items: center;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255,105,180,0.5);
+      transition: transform 0.3s;
+    }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* Back buttons */
+    .back-button {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .back-button:hover { background: #ff1493; transform: scale(1.1); }
+
+    /* Pink box button */
+    .pink-box {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 40px;
+      font-size: 20px;
+      font-weight: bold;
+      background: #ff69b4;
+      color: black;
+      border: 2px solid #ff1493;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .pink-box:hover {
+      background: #ff1493;
+      color: white;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="book" id="book">
+
+    <!-- FRONT -->
+    <div class="page front">
+      <h1>💖 Happy Valentine’s Day 💖</h1>
+      <div id="dayCounterFront" style="
+  margin: 20px 0;
+  font-size: 24px;
+  color: #ffb6c1;
+  text-shadow: 0 0 10px #ff69b4;
+">
+  💑 Together for <span id="daysTogetherFront"></span> days 💑
+</div>
+<button onclick="turnPage()">Click here to see a surprise</button>
+    </div>
+
+    <!-- LETTER PAGE -->
+    <div class="page letter-page">
+      <button class="back-button" onclick="goBack()">←</button>
+      <h2>💌 My Love Letter 💌</h2>
+      <div class="letter">
+        <p>
+          <strong>A SWEET LETTER FOR YOU</strong><br><br>
+          <strong>My Love 💌</strong><br><br>
+          I am truly grateful to have you in my life. <strong>This is our very first Valentine’s Day together</strong>, and I wanted to do something special for you. It may be a small gesture, but I have made it with all my heart, and I hope you like it.<br><br>I have never been so sure about someone in my entire life.💕
+I know doing long distance is hard for us but I'm sure this distance will be worth it one day.🥹
+Thank you for handling my anger, tantrums and so many things.
+I do get angry when you ragebait me but I secretly love it,yes it was difficult at the start but I realised yes that's his love language and getting angry at him is my love language.😂💕
+
+After all the arguments, hard days we might face in our relationship, at the end it's going to be YOU.💕.<br><br>
+          <strong>Happy Valentine’s Day, baby.</strong><br>
+          <strong>I Love You.</strong><br><br>
+          Yours lovingly,<br>
+          <strong>Disha</strong>
+        </p>
+      </div>
+      <button class="pink-box" onclick="goPhotos()">Click here for photos</button>
+    </div>
+
+    <!-- PHOTO PAGE -->
+    <div class="page photo-page">
+      <button class="back-button" onclick="goLetter()">←</button>
+            <h2>📸 Our Special Memories 📸</h2>
+      <div class="gallery">
+        <!-- Sample photos (replace with your own) -->
+        <div class="gallery">
+  <img src="photo1.jpeg" alt="My Photo 1">
+  <img src="photo2.jpeg" alt="My Photo 2">
+  <img src="photo3.jpeg" alt="My Photo 3">
+  <img src="photo4.jpeg" alt="My Photo 4">
+  <img src="photo5.jpeg" alt="My Photo 5">
+  <img src="photo6.jpeg" alt="My Photo 6">
+</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function turnPage() {
+      document.getElementById("book").classList.add("open");
+    }
+    function goBack() {
+      document.getElementById("book").classList.remove("open");
+      document.getElementById("book").classList.remove("photos");
+    }
+    function goPhotos() {
+      document.getElementById("book").classList.add("photos");
+    }
+    function goLetter() {
+      document.getElementById("book").classList.remove("photos");
+    }
+  </script>
+  <script>
+  function turnPage() {
+    document.getElementById("book").classList.add("open");
+  }
+  function goBack() {
+    document.getElementById("book").classList.remove("open");
+    document.getElementById("book").classList.remove("photos");
+  }
+  function goPhotos() {
+    document.getElementById("book").classList.add("photos");
+  }
+  function goLetter() {
+    document.getElementById("book").classList.remove("photos");
+  }
+
+  // 💖 Relationship Day Counter (Front Page) 💖
+  const relationshipStartDate = new Date("2025-04-07"); // CHANGE THIS DATE
+  const today = new Date();
+
+  const timeDiff = today - relationshipStartDate;
+  const daysTogether = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+
+  document.getElementById("daysTogetherFront").textContent = daysTogether;
+</script>
+
+</body>
+</html>
